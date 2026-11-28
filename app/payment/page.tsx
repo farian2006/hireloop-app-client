@@ -6,6 +6,8 @@ import { CiLock } from "react-icons/ci"
 import { Info } from "lucide-react"
 import { toast } from "sonner"
 import Link from "next/link"
+import { FaStripe } from "react-icons/fa";
+
 
 const PLAN_PRICE_BDT = "BDT 2,553.33"
 const PLAN_PRICE_USD = "$20.00"
@@ -36,9 +38,9 @@ export default async function PaymentPage({
     <div className="mt-20 min-h-screen bg-zinc-950 text-zinc-200">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
         <div className="flex items-center gap-2">
-          <button className="text-zinc-400 hover:text-zinc-200">
+          <Link className="text-zinc-400 hover:text-zinc-200" href="/">
             <FaRegArrowAltCircleLeft className="size-6" />
-          </button>
+          </Link>
           <div className="flex items-center gap-1">
             <div className="flex items-center justify-center rounded border border-zinc-800 text-[10px] text-zinc-400">
               <CiLock className="size-6" />
@@ -104,30 +106,30 @@ export default async function PaymentPage({
             <div className="text-2xl font-bold text-foreground">
               {currency === "BDT" ? PLAN_PRICE_BDT : PLAN_PRICE_USD}
             </div>
-            <p className="text-xl flex gap-2 items-center justify-center text-blue-500">
-               Unlock unlimited job applications with Hireloop Pro
-                <FaRegGem  size={20}/>
+            <p className="flex items-center justify-center gap-2 text-xl text-blue-500">
+              Unlock unlimited job applications with Hireloop Pro
+              <FaRegGem size={20} />
             </p>
           </div>
           <div className="space-y-6">
-            <div>
-              <button className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg bg-[#00D17A] px-4 py-2.5 text-black transition-colors hover:bg-[#00BD6E]">
-                <span className="flex items-center gap-1.5 text-base font-semibold">
-                  <Info size={15} fill="black" className="text-[#00D17A]" />
-                  link
-                </span>
-
-                <span className="h-6 w-px bg-black/30" />
-
-                <span className="rounded bg-[#1434CB] px-2 py-0.5 text-xs font-bold text-white">
-                  VISA
-                </span>
-
-                <span className="text-sm font-medium">4242</span>
-              </button>
-            </div>
-            <p className="flex justify-center">Or</p>
-            <div className="space-y-3">
+            <form
+              action="/api/checkout_sessions"
+              method="POST"
+              className="flex justify-center"
+            >
+              <input type="hidden" name="currency" value={currency} />
+              <section>
+                <Button
+                  type="submit"
+                  role="link"
+                  className="flex bg-blue-600 px-60 py-6 text-lg text-white hover:bg-blue-500"
+                >
+                  Pay With Stripe 
+                </Button>
+              </section>
+            </form>
+              <p className="text-xs text-zinc-500 flex justify-center">Powered by Stripe</p>
+            {/* <div className="space-y-3">
               <p className="text-sm font-medium text-white">
                 Contact information
               </p>
@@ -136,8 +138,8 @@ export default async function PaymentPage({
                 placeholder="email@example.com"
                 className="dark:bg-zinc-900/50"
               />
-            </div>
-            <div className="space-y-3">
+            </div> */}
+            {/* <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-white">Payment method</p>
               </div>
@@ -163,8 +165,8 @@ export default async function PaymentPage({
                 </svg>
                 <span className="text-sm text-zinc-200">Card</span>
               </div>
-            </div>
-            <div className="space-y-3">
+            </div> */}
+            {/* <div className="space-y-3">
               <p className="text-xs font-medium text-white uppercase">
                 Card information
               </p>
@@ -196,8 +198,8 @@ export default async function PaymentPage({
               <select className="h-9 w-full rounded-lg border border-zinc-800 bg-zinc-900/50 px-2.5 py-1 text-sm text-zinc-200 outline-none focus:border-blue-500">
                 <option value="Bangladesh">Bangladesh</option>
               </select>
-            </div>
-            <div className="flex items-start gap-3">
+            </div> */}
+            {/* <div className="flex items-start gap-3">
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4 rounded border-zinc-800 bg-zinc-900 text-blue-600 focus:ring-blue-500"
@@ -209,25 +211,12 @@ export default async function PaymentPage({
                   Pay securely on this site everywhere Link is accepted.
                 </span>
               </div>
-            </div>
-            <form action="/api/checkout_sessions" method="POST">
-              <input type="hidden" name="currency" value={currency} />
-              <section>
-                <Button
-                  type="submit"
-                  role="link"
-                  className="w-full bg-blue-600 py-3 text-lg text-white hover:bg-blue-500"
-                >
-                  Pay
-                </Button>
-              </section>
-            </form>
+            </div> */}
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-auto max-w-7xl border-t border-zinc-900 px-4 py-8">
+      {/* <div className="mx-auto mt-auto max-w-7xl border-t border-zinc-900 px-4 py-8">
         <div className="flex flex-col items-center gap-2 text-center">
-          <p className="text-xs text-zinc-500">Powered by Stripe</p>
           <div className="flex gap-4">
             <a href="#" className="text-xs text-zinc-500 hover:text-zinc-200">
               Terms
@@ -237,7 +226,7 @@ export default async function PaymentPage({
             </a>
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   )
 }
