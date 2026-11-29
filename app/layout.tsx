@@ -4,9 +4,9 @@ import "./globals.css"
 import { NavbarWrapper } from "@/components/navbar-wrapper"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-import { Footer } from "@/components/footer"
 import { Toaster } from "@/components/ui/toast"
 import { FooterWrapper } from "@/components/footer-rapper"
+import { Toaster as SonnerToaster } from "@/components/ui/sonner"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -40,6 +40,7 @@ export default function RootLayout({
           {children}
           <FooterWrapper />
           <Toaster />
+          <SonnerToaster/>
         </ThemeProvider>
       </body>
     </html>

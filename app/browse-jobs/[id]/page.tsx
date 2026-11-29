@@ -18,6 +18,7 @@ import { useSession } from "@/lib/auth-client"
 import { useRouter } from "next/navigation"
 import { applyToAJob, getApplicationCount } from "@/lib/actions/applications"
 import { toast } from "sonner"
+import { getUserPremiumById } from "@/lib/api/users"
 
 const noop = () => {}
 
@@ -39,12 +40,12 @@ export default function JobDetailsPage({
       return
     } else if (user.role === "seeker") {
       const countResult = await getApplicationCount(`applicantId=${user.id}`)
-
-      if (countResult.count >= 10) {
-        toast.success("Sign In Successful", {
-          description: "Welcome To HireLoop",
+      const premiumResult = await getUserPremiumById(user.id)
+      if (!premiumResult.premium && countResult.count > 10) {
+        toast.error("Free Limit Reached", {
+          description: "Buy HireLoop Pro For Unlimited Applies",
         })
-        router.push('/payment');
+        router.push("/payment")
         return
       }
       const application: JobApplication = {
