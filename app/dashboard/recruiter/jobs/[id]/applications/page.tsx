@@ -24,7 +24,7 @@ const JobApplicationsPage = async ({ params }: JobApplicationsPageProps) => {
   let loadError: string | null = null
 
   try {
-    applications = await getApplications(jobId)
+    applications = await getApplications(`jobId=${jobId}`)
   } catch (error) {
     loadError =
       error instanceof Error ? error.message : "Failed to load applications."

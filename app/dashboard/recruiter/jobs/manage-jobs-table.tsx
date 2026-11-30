@@ -334,7 +334,7 @@ const ManageJobsTable = ({ jobs, loadError }: ManageJobsTableProps) => {
                               <DropdownMenuLabel>Job Actions</DropdownMenuLabel>
                               <DropdownMenuSeparator />
                               <DropdownMenuItem>
-                                <Link href={`/dashboard/recruiter/jobs/${job.jobId}/applications`}>
+                                <Link href={`/dashboard/recruiter/jobs/${job._id}/applications`}>
                                 View Applications
                                 </Link>
                               </DropdownMenuItem>
