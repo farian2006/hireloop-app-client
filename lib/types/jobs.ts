@@ -3,6 +3,7 @@ export type JobType = "full-time" | "part-time" | "contract" | "internship"
 export type RawJob = {
   _id: string
   jobTitle?: string
+  jobId?:string
   companyName?: string
   jobCategory?: string
   jobType?: string
@@ -21,6 +22,7 @@ export type RawJob = {
 export type JobPost = {
   _id: string
   jobTitle: string
+  jobId:string
   jobCategory: string
   companyName: string
   jobLocation: string

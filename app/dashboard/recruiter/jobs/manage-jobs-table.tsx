@@ -58,6 +58,7 @@ const mapApiJob = (doc: RawJob): JobPost => {
   return {
     _id: doc._id,
     jobTitle: doc.jobTitle?.trim() || "Untitled role",
+    jobId:doc.jobId ?? "",
     jobCategory: doc.jobCategory ?? "other",
     companyName: doc.companyName?.trim() || "—",
     jobLocation: doc.jobLocation?.trim() || "—",
@@ -113,6 +114,7 @@ type ManageJobsTableProps = {
 const ManageJobsTable = ({ jobs, loadError }: ManageJobsTableProps) => {
   const jobPosts = jobs.map(mapApiJob)
 
+  
   return (
     <div className="flex min-h-screen w-full min-w-0 flex-col bg-background">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8 md:py-10">
@@ -332,7 +334,9 @@ const ManageJobsTable = ({ jobs, loadError }: ManageJobsTableProps) => {
                               <DropdownMenuLabel>Job Actions</DropdownMenuLabel>
                               <DropdownMenuSeparator />
                               <DropdownMenuItem>
-                                View Applicants
+                                <Link href={`/dashboard/recruiter/jobs/${job.jobId}/applications`}>
+                                View Applications
+                                </Link>
                               </DropdownMenuItem>
                               <DropdownMenuItem>
                                 Duplicate Post
