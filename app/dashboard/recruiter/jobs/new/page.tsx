@@ -53,7 +53,6 @@ export default function NewJobPage() {
     defaultValues: {
       jobTitle: "",
       companyName: "",
-      recruiter_id:session?.user.id,
       jobCategory: "",
       jobType: "",
       remoteAllowed: false,
@@ -72,6 +71,9 @@ export default function NewJobPage() {
 
   const onSubmit = async (data: JobFormData) => {
     setSubmitError(null)
+
+    console.log(session?.user.id);
+    
 
     if (!session?.user?.id) {
       setSubmitError("You must be signed in to post a job.")

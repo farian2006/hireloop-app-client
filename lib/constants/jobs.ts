@@ -18,7 +18,6 @@ import type { JobType } from "@/lib/types/jobs"
 export const jobFormSchema = z.object({
   jobTitle: z.string().min(1, "Job title is required"),
   companyName: z.string().min(1, "Company name is required"),
-  recruiter_id:z.string().optional(),
   jobCategory: z.string().min(1, "Job category is required"),
   jobType: z.string().min(1, "Job type is required"),
   remoteAllowed: z.boolean().optional(),
