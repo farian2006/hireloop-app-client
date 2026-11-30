@@ -6,7 +6,7 @@ export const createJob = async (data: Record<string, unknown>) => {
     headers: {
       "content-type": "application/json",
     },
-    body: JSON.stringify(data),
+    body: JSON.stringify(data), 
     signal: AbortSignal.timeout(15000),
   })
   if (!res.ok) {

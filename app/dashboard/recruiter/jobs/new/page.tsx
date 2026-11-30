@@ -34,11 +34,14 @@ import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { createJob } from "@/lib/actions/jobs"
 import { useRouter } from "next/navigation"
+import { useSession } from "@/lib/auth-client"
 
 export default function NewJobPage() {
   const [formData, setFormData] = useState<JobFormData | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
-  const router = useRouter();
+  const router = useRouter()
+
+  const { data: session } = useSession()
   const {
     register,
     handleSubmit,
@@ -50,6 +53,7 @@ export default function NewJobPage() {
     defaultValues: {
       jobTitle: "",
       companyName: "",
+      recruiter_id:session?.user.id,
       jobCategory: "",
       jobType: "",
       remoteAllowed: false,
@@ -67,15 +71,25 @@ export default function NewJobPage() {
   const remoteAllowed = watch("remoteAllowed")
 
   const onSubmit = async (data: JobFormData) => {
-    setFormData(data)
     setSubmitError(null)
+
+    if (!session?.user?.id) {
+      setSubmitError("You must be signed in to post a job.")
+      toast.add({
+        title: "Sign In To Post Jobs",
+        description: "",
+      })
+      return
+    }
+
     try {
-      await createJob(data)
+      const payload = { ...data, recruiter_id: session.user.id }
+      await createJob(payload)
       toast.add({
         title: "Post Published Successfully",
         description: "",
       })
-      router.push('/dashboard/recruiter/jobs')
+      router.push("/dashboard/recruiter/jobs")
     } catch (error) {
       console.error("3. createJob failed:", error)
       setSubmitError(
@@ -84,7 +98,7 @@ export default function NewJobPage() {
           : "Something went wrong while publishing the job."
       )
       toast.add({
-        title:"Something went wrong while publishing the job."
+        title: "Something went wrong while publishing the job.",
       })
     }
   }

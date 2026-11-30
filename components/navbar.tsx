@@ -97,7 +97,7 @@ export function Navbar() {
                   <PopoverContent>
                     <PopoverHeader>
                       <PopoverTitle>{user?.name || "User"}</PopoverTitle>
-                      <PopoverDescription>My Profile</PopoverDescription>
+                      <PopoverDescription className="uppercase text-blue-500">{user?.role}</PopoverDescription>
                     </PopoverHeader>
                     <Button variant="destructive" onClick={handleSignOut}>
                       Logout

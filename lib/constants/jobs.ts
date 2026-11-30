@@ -11,14 +11,14 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react"
-import { z } from "zod"
+import { string, z } from "zod"
 
 import type { JobType } from "@/lib/types/jobs"
 
-/** Validation schema for the "Post a New Job" form. */
 export const jobFormSchema = z.object({
   jobTitle: z.string().min(1, "Job title is required"),
   companyName: z.string().min(1, "Company name is required"),
+  recruiter_id:z.string().optional(),
   jobCategory: z.string().min(1, "Job category is required"),
   jobType: z.string().min(1, "Job type is required"),
   remoteAllowed: z.boolean().optional(),
@@ -33,7 +33,7 @@ export const jobFormSchema = z.object({
 
 export type JobFormData = z.infer<typeof jobFormSchema>
 
-/** Selectable job types, used by the "Post a New Job" form. */
+
 export const jobTypeOptions: { value: JobType; label: string }[] = [
   { value: "full-time", label: "Full-time" },
   { value: "part-time", label: "Part-time" },
@@ -41,12 +41,11 @@ export const jobTypeOptions: { value: JobType; label: string }[] = [
   { value: "internship", label: "Internship" },
 ]
 
-/** Display label for each job type, keyed by `JobType`. */
+
 export const jobTypeLabels: Record<JobType, string> = Object.fromEntries(
   jobTypeOptions.map((option) => [option.value, option.label]),
 ) as Record<JobType, string>
 
-/** Selectable job categories, used by the "Post a New Job" form. */
 export const jobCategoryOptions = [
   { value: "engineering-tech", label: "Engineering & Tech" },
   { value: "design", label: "Design" },
@@ -60,7 +59,6 @@ export const jobCategoryOptions = [
   { value: "other", label: "Other" },
 ]
 
-/** Selectable salary frequencies, used by the "Post a New Job" form. */
 export const frequencyOptions = [
   { value: "hour", label: "per hour" },
   { value: "year", label: "per year" },
@@ -73,7 +71,6 @@ export type CategoryStyle = {
   className: string
 }
 
-/** Badge icon and color styling per job category, used by the manage-jobs table. */
 export const categoryStyles: Record<string, CategoryStyle> = {
   "engineering-tech": {
     label: "Engineering",
